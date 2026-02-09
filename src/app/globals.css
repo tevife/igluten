@@ -1,0 +1,287 @@
+@import "tailwindcss";
+
+/* ========================================
+   GLÚTEN ZERO SAFE - DESIGN SYSTEM
+   ======================================== */
+
+:root {
+  /* === COLORS === */
+  /* Primary - Neutro */
+  --color-primary-50: #f6f6f4;
+  --color-primary-100: #ededeb;
+  --color-primary-200: #e2e1dd;
+  --color-primary-300: #cfcfc8;
+  --color-primary-400: #b6b6ad;
+  --color-primary-500: #9a9a90;
+  --color-primary-600: #77776f;
+  --color-primary-700: #55554f;
+  --color-primary-800: #34342f;
+  --color-primary-900: #1c1c19;
+
+  /* Accent - Taupe */
+  --color-accent-50: #f7f3ee;
+  --color-accent-100: #efe7db;
+  --color-accent-200: #e0d3bf;
+  --color-accent-300: #cbb593;
+  --color-accent-400: #b1976c;
+  --color-accent-500: #8f7750;
+  --color-accent-600: #755f3f;
+  --color-accent-700: #5a4a31;
+  --color-accent-800: #3f3524;
+  --color-accent-900: #2a2318;
+
+  /* Danger - Vermelho desaturado */
+  --color-danger-50: #f8f4f3;
+  --color-danger-100: #f1e3e0;
+  --color-danger-200: #e1c1bb;
+  --color-danger-300: #cf9b92;
+  --color-danger-400: #b97166;
+  --color-danger-500: #9b4b41;
+  --color-danger-600: #7c3b34;
+  --color-danger-700: #5e2d27;
+  --color-danger-800: #44211d;
+  --color-danger-900: #2f1714;
+
+  /* Neutral */
+  --color-neutral-50: #f9f9f8;
+  --color-neutral-100: #f2f2f0;
+  --color-neutral-200: #e6e4df;
+  --color-neutral-300: #d4d2cc;
+  --color-neutral-400: #b7b4ad;
+  --color-neutral-500: #8b887f;
+  --color-neutral-600: #6d6a62;
+  --color-neutral-700: #504e47;
+  --color-neutral-800: #2f2e29;
+  --color-neutral-900: #1a1916;
+
+  /* Semantic */
+  --color-background: #f6f5f3;
+  --color-surface: #ffffff;
+  --color-foreground: #111111;
+  --color-muted: #6b6861;
+  --color-border: #e4e1dc;
+
+  /* === TYPOGRAPHY === */
+  --font-sans: var(--font-body), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: var(--font-heading), 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  
+  /* Font Sizes */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+  
+  /* Line Heights */
+  --leading-tight: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.75;
+  
+  /* === SPACING === */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  
+  /* === BORDERS === */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-full: 9999px;
+  
+  /* === SHADOWS === */
+  --shadow-sm: 0 1px 0 0 rgb(0 0 0 / 0.06);
+  --shadow-md: 0 2px 6px rgb(0 0 0 / 0.06);
+  --shadow-lg: 0 8px 16px rgb(0 0 0 / 0.08);
+  --shadow-xl: 0 16px 32px rgb(0 0 0 / 0.08);
+  --shadow-glow-green: none;
+  --shadow-glow-amber: none;
+  --shadow-glow-red: none;
+  
+  /* === TRANSITIONS === */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: 500ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* === DARK MODE === */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-background: #111110;
+    --color-surface: #1c1b19;
+    --color-foreground: #f8f6f0;
+    --color-muted: #e1ddd3;
+    --color-border: #2f2d28;
+    --color-neutral-200: #3a3832;
+  }
+}
+
+/* === TAILWIND THEME INTEGRATION === */
+@theme inline {
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-foreground);
+  --color-surface: var(--color-surface);
+  --color-muted: var(--color-muted);
+  --color-border: var(--color-border);
+  
+  --color-primary: var(--color-primary-500);
+  --color-accent: var(--color-accent-500);
+  --color-danger: var(--color-danger-500);
+  
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+/* === BASE STYLES === */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  line-height: var(--leading-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+p {
+  letter-spacing: 0.01em;
+}
+
+/* === FOCUS STYLES (Accessibility) === */
+:focus-visible {
+  outline: 1px solid var(--color-foreground);
+  outline-offset: 2px;
+}
+
+/* === SELECTION === */
+::selection {
+  background: var(--color-neutral-200);
+  color: var(--color-foreground);
+}
+
+@media (prefers-color-scheme: dark) {
+  ::selection {
+    background: var(--color-neutral-800);
+    color: var(--color-foreground);
+  }
+}
+
+/* === SKIP LINK (Accessibility) === */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: var(--space-3) var(--space-6);
+  background: var(--color-foreground);
+  color: white;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  z-index: 9999;
+  transition: top var(--transition-fast);
+}
+
+.skip-link:focus {
+  top: var(--space-4);
+}
+
+/* === ANIMATIONS === */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { 
+    opacity: 0; 
+    transform: translateY(10px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-fade-in {
+  animation: fadeIn var(--transition-base) ease-out;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp var(--transition-slow) ease-out;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--color-neutral-200) 25%,
+    var(--color-neutral-100) 50%,
+    var(--color-neutral-200) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+/* === UTILITY CLASSES === */
+.glass {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+@media (prefers-color-scheme: dark) {
+  .glass {
+    background: rgba(23, 23, 23, 0.8);
+  }
+}
+
+.gradient-primary {
+  background: var(--color-foreground);
+}
+
+.gradient-hero {
+  background: var(--color-background);
+}
+
+@media (prefers-color-scheme: dark) {
+  .gradient-hero {
+    background: var(--color-background);
+  }
+}

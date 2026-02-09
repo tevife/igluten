@@ -1,0 +1,96 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Restaurant {
+  id              String    @id @default(cuid())
+  ifoodMerchantId String    @unique
+  name            String
+  cuisineType     String?
+  category        String?
+  addressShort    String?
+  lastIngestAt    DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  items   Item[]
+  reviews Review[]
+  assessments SafetyAssessment[]
+  reports     UserReport[]
+}
+
+model Item {
+  id           String   @id @default(cuid())
+  restaurantId String
+  ifoodItemId  String
+  name         String
+  description  String?
+  priceCents   Int?
+  tags         String   // JSON array as string
+  raw          String?  // JSON payload original
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  restaurant Restaurant  @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  assessments SafetyAssessment[]
+  reports    UserReport[]
+
+  @@unique([restaurantId, ifoodItemId])
+  @@index([restaurantId])
+}
+
+model Review {
+  id             String    @id @default(cuid())
+  restaurantId   String
+  ifoodReviewId  String
+  rating         Int?
+  comment        String
+  createdAtRemote DateTime?
+  raw            String?   // JSON
+  createdAt      DateTime  @default(now())
+
+  restaurant Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+
+  @@unique([restaurantId, ifoodReviewId])
+  @@index([restaurantId])
+}
+
+model SafetyAssessment {
+  id           String   @id @default(cuid())
+  restaurantId String?
+  itemId       String?
+  level        String   // "GREEN" | "YELLOW" | "RED"
+  score        Int      // 0-100
+  reasons      String   // JSON array
+  evidence     String?  // JSON
+  model        String
+  computedAt   DateTime
+  createdAt    DateTime @default(now())
+
+  restaurant Restaurant? @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  item       Item?      @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@index([restaurantId])
+  @@index([itemId])
+}
+
+model UserReport {
+  id           String   @id @default(cuid())
+  restaurantId String
+  itemId       String?
+  type         String   // "REACTION" | "SAFE" | "QUESTION" | "OTHER"
+  severity     String?  // "LOW" | "MEDIUM" | "HIGH"
+  message      String
+  createdAt    DateTime @default(now())
+
+  restaurant Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  item       Item?      @relation(fields: [itemId], references: [id], onDelete: SetNull)
+}
